@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A2 Glitz and Glam — One-Stop Glamorous Shopping Shows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --plum:        #3A1042;
+    --plum-mid:    #5C2070;
+    --plum-light:  #7B3A9A;
+    --gold:        #C9A84C;
+    --gold-light:  #E8C96A;
+    --gold-pale:   #F5E6B8;
+    --blush:       #F0B8C8;
+    --blush-deep:  #D4788A;
+    --ivory:       #FDF7EE;
+    --ivory-warm:  #F9F0E1;
+    --neutral:     #6B5B6E;
+    --text-dark:   #2A0A36;
+    --text-mid:    #4A2060;
+    --white:       #FFFFFF;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── GOLD DIVIDER ── */
+  .gold-rule {
+    width: 80px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 1.5rem;
+  }
+  .gold-rule.left { margin-left: 0; }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  /* ── HEADINGS ── */
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+    line-height: 1.18;
+  }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 2.2rem;
+    border-radius: 3px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: none;
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    color: var(--plum);
+  }
+  .btn-gold:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(201,168,76,0.35); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.55);
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.12); border-color: var(--gold-light); color: var(--gold-light); }
+  .btn-plum {
+    background: var(--plum);
+    color: var(--gold-light);
+  }
+  .btn-plum:hover { background: var(--plum-mid); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(58,16,66,0.3); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--plum);
+    border: 1.5px solid var(--plum);
+    font-size: 0.78rem;
+  }
+  .btn-ghost:hover { background: var(--plum); color: var(--gold-light); }
+
+  /* ────────────────────────────────────────────
+     NAV
+  ──────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 6vw;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+    background: rgba(58,16,66,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    transition: background 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 0.03em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--blush); }
+  .nav-links {
+    display: flex; gap: 2.2rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none;
+    color: rgba(255,255,255,0.8);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta { display: flex; gap: 0.75rem; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--gold-light); display: block; transition: 0.3s; }
+  .mobile-menu {
+    display: none; flex-direction: column; gap: 0;
+    position: absolute; top: 70px; left: 0; right: 0;
+    background: var(--plum);
+    border-top: 1px solid rgba(201,168,76,0.25);
+    padding: 1rem 0;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    padding: 0.85rem 6vw;
+    font-size: 0.88rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none;
+    color: rgba(255,255,255,0.85);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .mobile-menu a:hover { color: var(--gold-light); background: rgba(255,255,255,0.05); }
+
+  /* ────────────────────────────────────────────
+     HERO
+  ──────────────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(91,36,128,0.55) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(212,120,138,0.25) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 80%, rgba(201,168,76,0.15) 0%, transparent 40%),
+      linear-gradient(150deg, #1E0829 0%, #3A1042 45%, #2C0A3E 100%);
+    display: flex; align-items: center;
+    padding: 70px 6vw 0;
+    position: relative; overflow: hidden;
+  }
+
+  /* mandala accent SVG background */
+  #hero::before {
+    content: '';
+    position: absolute; right: -8%; top: 50%; transform: translateY(-50%);
+    width: min(700px, 60vw); aspect-ratio: 1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 500'%3E%3Ccircle cx='250' cy='250' r='248' fill='none' stroke='rgba(201,168,76,0.08)' stroke-width='1.5'/%3E%3Ccircle cx='250' cy='250' r='200' fill='none' stroke='rgba(201,168,76,0.07)' stroke-width='1'/%3E%3Ccircle cx='250' cy='250' r='150' fill='none' stroke='rgba(201,168,76,0.07)' stroke-width='1'/%3E%3Ccircle cx='250' cy='250' r='100' fill='none' stroke='rgba(201,168,76,0.09)' stroke-width='1'/%3E%3Ccircle cx='250' cy='250' r='50' fill='none' stroke='rgba(201,168,76,0.1)' stroke-width='1'/%3E%3Cg stroke='rgba(201,168,76,0.06)' stroke-width='1' fill='none'%3E%3Cline x1='250' y1='2' x2='250' y2='498'/%3E%3Cline x1='2' y1='250' x2='498' y2='250'/%3E%3Cline x1='73' y1='73' x2='427' y2='427'/%3E%3Cline x1='427' y1='73' x2='73' y2='427'/%3E%3Cline x1='140' y1='18' x2='360' y2='482'/%3E%3Cline x1='360' y1='18' x2='140' y2='482'/%3E%3Cline x1='18' y1='140' x2='482' y2='360'/%3E%3Cline x1='18' y1='360' x2='482' y2='140'/%3E%3C/g%3E%3Cg fill='rgba(201,168,76,0.12)'%3E%3Ccircle cx='250' cy='2' r='5'/%3E%3Ccircle cx='250' cy='498' r='5'/%3E%3Ccircle cx='2' cy='250' r='5'/%3E%3Ccircle cx='498' cy='250' r='5'/%3E%3Ccircle cx='73' cy='73' r='5'/%3E%3Ccircle cx='427' cy='73' r='5'/%3E%3Ccircle cx='427' cy='427' r='5'/%3E%3Ccircle cx='73' cy='427' r='5'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: contain; background-repeat: no-repeat;
+    opacity: 0.7; pointer-events: none;
+  }
+
+  /* bokeh dots */
+  #hero::after {
+    content: '';
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      radial-gradient(circle 3px at 15% 20%, rgba(201,168,76,0.5) 0%, transparent 100%),
+      radial-gradient(circle 2px at 25% 70%, rgba(240,184,200,0.5) 0%, transparent 100%),
+      radial-gradient(circle 4px at 55% 15%, rgba(201,168,76,0.4) 0%, transparent 100%),
+      radial-gradient(circle 2px at 72% 82%, rgba(240,184,200,0.4) 0%, transparent 100%),
+      radial-gradient(circle 3px at 88% 35%, rgba(201,168,76,0.3) 0%, transparent 100%),
+      radial-gradient(circle 2px at 92% 65%, rgba(240,184,200,0.35) 0%, transparent 100%),
+      radial-gradient(circle 3px at 40% 88%, rgba(201,168,76,0.3) 0%, transparent 100%),
+      radial-gradient(circle 2px at 8% 55%, rgba(201,168,76,0.4) 0%, transparent 100%);
+  }
+
+  .hero-inner {
+    max-width: 760px;
+    position: relative; z-index: 2;
+    padding: 6rem 0 5rem;
+    animation: fadeUp 0.9s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(201,168,76,0.14);
+    border: 1px solid rgba(201,168,76,0.35);
+    border-radius: 40px;
+    padding: 0.4rem 1rem;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1.6rem;
+  }
+  .hero-badge::before { content: '✦'; font-size: 0.6rem; }
+  .hero-badge::after  { content: '✦'; font-size: 0.6rem; }
+  h1.hero-title {
+    font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+    color: var(--white);
+    margin-bottom: 1.1rem;
+    font-weight: 700;
+  }
+  h1.hero-title em { color: var(--gold-light); font-style: italic; }
+  .hero-sub {
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    color: rgba(255,255,255,0.72);
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 1.4rem;
+    max-width: 620px;
+  }
+  .hero-desc {
+    font-size: 0.92rem; color: rgba(255,255,255,0.6);
+    line-height: 1.7; max-width: 540px; margin-bottom: 2.4rem;
+  }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3.5rem; flex-wrap: wrap;
+  }
+  .hero-stat { border-left: 2px solid rgba(201,168,76,0.4); padding-left: 1rem; }
+  .hero-stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold-light); line-height: 1; }
+  .hero-stat-label { font-size: 0.72rem; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.25rem; }
+
+  /* ────────────────────────────────────────────
+     ANNOUNCEMENT BAND
+  ──────────────────────────────────────────── */
+  .band {
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+    padding: 0.65rem 6vw;
+    text-align: center;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--plum);
+    overflow: hidden; position: relative;
+  }
+  .band-scroll { display: flex; gap: 4rem; animation: bandScroll 22s linear infinite; white-space: nowrap; width: max-content; }
+  @keyframes bandScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ────────────────────────────────────────────
+     ABOUT
+  ──────────────────────────────────────────── */
+  #about {
+    padding: 7rem 6vw;
+    background: var(--ivory);
+    position: relative; overflow: hidden;
+  }
+  #about::before {
+    content: '';
+    position: absolute; left: -120px; top: 50%; transform: translateY(-50%);
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(58,16,66,0.05), transparent 70%);
+    pointer-events: none;
+  }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-frame {
+    width: 100%; aspect-ratio: 3/4;
+    background: linear-gradient(145deg, var(--plum) 0%, var(--plum-mid) 50%, #8B2FCF 100%);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  .about-frame-inner {
+    text-align: center; color: rgba(255,255,255,0.5);
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1rem;
+    padding: 2rem;
+  }
+  /* decorative mandala inside frame */
+  .about-frame::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Ccircle cx='150' cy='150' r='120' fill='none' stroke='rgba(201,168,76,0.15)' stroke-width='1'/%3E%3Ccircle cx='150' cy='150' r='90' fill='none' stroke='rgba(201,168,76,0.12)' stroke-width='1'/%3E%3Ccircle cx='150' cy='150' r='60' fill='none' stroke='rgba(201,168,76,0.15)' stroke-width='1'/%3E%3Ccircle cx='150' cy='150' r='30' fill='none' stroke='rgba(201,168,76,0.18)' stroke-width='1'/%3E%3Ccircle cx='150' cy='150' r='6' fill='rgba(201,168,76,0.3)'/%3E%3Cg stroke='rgba(201,168,76,0.1)' stroke-width='0.8'%3E%3Cline x1='150' y1='30' x2='150' y2='270'/%3E%3Cline x1='30' y1='150' x2='270' y2='150'/%3E%3Cline x1='65' y1='65' x2='235' y2='235'/%3E%3Cline x1='235' y1='65' x2='65' y2='235'/%3E%3C/g%3E%3Ccircle cx='150' cy='30' r='4' fill='rgba(201,168,76,0.3)'/%3E%3Ccircle cx='150' cy='270' r='4' fill='rgba(201,168,76,0.3)'/%3E%3Ccircle cx='30' cy='150' r='4' fill='rgba(201,168,76,0.3)'/%3E%3Ccircle cx='270' cy='150' r='4' fill='rgba(201,168,76,0.3)'/%3E%3C/svg%3E");
+    background-size: 80%; background-position: center; background-repeat: no-repeat;
+  }
+  .about-float-card {
+    position: absolute; bottom: -1.5rem; right: -2rem;
+    background: var(--white);
+    border: 1px solid var(--gold-pale);
+    border-radius: 6px;
+    padding: 1.2rem 1.5rem;
+    box-shadow: 0 8px 32px rgba(58,16,66,0.12);
+    min-width: 180px;
+  }
+  .about-float-num { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--plum); line-height: 1; }
+  .about-float-label { font-size: 0.78rem; color: var(--neutral); margin-top: 0.2rem; }
+  .about-text h2 { font-size: clamp(2rem, 3vw, 2.8rem); color: var(--plum); margin-bottom: 1.2rem; }
+  .about-text p { font-size: 1rem; color: var(--neutral); line-height: 1.8; margin-bottom: 1.2rem; }
+  .about-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .about-tag {
+    display: inline-block; padding: 0.35rem 0.9rem;
+    background: var(--ivory-warm); border: 1px solid var(--gold-pale);
+    border-radius: 40px; font-size: 0.78rem; color: var(--plum-mid);
+    font-weight: 500;
+  }
+
+  /* ────────────────────────────────────────────
+     EVENT HIGHLIGHTS (icon cards)
+  ──────────────────────────────────────────── */
+  #highlights {
+    padding: 7rem 6vw;
+    background: linear-gradient(160deg, var(--plum) 0%, #2C0A3E 100%);
+    position: relative; overflow: hidden;
+  }
+  #highlights::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='rgba(201,168,76,0.12)'/%3E%3C/svg%3E");
+    background-size: 60px 60px;
+  }
+  .section-header { text-align: center; margin-bottom: 3.5rem; position: relative; z-index: 1; }
+  .section-header h2 { font-size: clamp(1.9rem, 3vw, 2.8rem); }
+  .section-header.light h2 { color: var(--white); }
+  .section-header.light .section-label { color: var(--gold-light); }
+  .section-header.light p { color: rgba(255,255,255,0.65); }
+  .highlights-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;
+    max-width: 1200px; margin: 0 auto; position: relative; z-index: 1;
+  }
+  .highlight-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px;
+    padding: 2rem 1.8rem;
+    transition: transform 0.25s, background 0.25s, border-color 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .highlight-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .highlight-card:hover { transform: translateY(-4px); background: rgba(255,255,255,0.09); border-color: rgba(201,168,76,0.4); }
+  .highlight-card:hover::before { opacity: 1; }
+  .highlight-icon {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1.2rem;
+    border: 1px solid rgba(201,168,76,0.25);
+  }
+  .highlight-card h3 { font-size: 1.15rem; color: var(--gold-light); margin-bottom: 0.5rem; }
+  .highlight-card p { font-size: 0.88rem; color: rgba(255,255,255,0.6); line-height: 1.7; }
+
+  /* ────────────────────────────────────────────
+     UPCOMING EVENTS
+  ──────────────────────────────────────────── */
+  #events {
+    padding: 7rem 6vw;
+    background: var(--ivory-warm);
+  }
+  .events-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .event-card {
+    background: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(58,16,66,0.08);
+    transition: transform 0.25s, box-shadow 0.25s;
+    border: 1px solid rgba(58,16,66,0.07);
+  }
+  .event-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(58,16,66,0.15); }
+  .event-card-banner {
+    height: 160px;
+    background: linear-gradient(135deg, var(--plum) 0%, var(--plum-mid) 60%, #9B3FCF 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .event-card-banner::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='80' fill='none' stroke='rgba(201,168,76,0.12)' stroke-width='1'/%3E%3Ccircle cx='100' cy='100' r='55' fill='none' stroke='rgba(201,168,76,0.1)' stroke-width='1'/%3E%3Cline x1='100' y1='20' x2='100' y2='180' stroke='rgba(201,168,76,0.08)' stroke-width='1'/%3E%3Cline x1='20' y1='100' x2='180' y2='100' stroke='rgba(201,168,76,0.08)' stroke-width='1'/%3E%3C/svg%3E");
+    background-size: 70%; background-position: center; background-repeat: no-repeat;
+  }
+  .event-card-date-badge {
+    position: absolute; top: 1rem; left: 1rem;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 4px; padding: 0.35rem 0.75rem;
+    text-align: center;
+    line-height: 1.1;
+  }
+  .event-card-date-badge .day { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--plum); display: block; }
+  .event-card-date-badge .mon { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--plum); }
+  .event-card-icon { font-size: 2.5rem; position: relative; z-index: 1; }
+  .event-card-body { padding: 1.5rem 1.5rem 1.8rem; }
+  .event-card-body h3 { font-size: 1.25rem; color: var(--plum); margin-bottom: 0.4rem; }
+  .event-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-bottom: 0.9rem; }
+  .event-meta span { font-size: 0.78rem; color: var(--neutral); display: flex; align-items: center; gap: 0.3rem; }
+  .event-meta span::before { content: attr(data-icon); }
+  .event-card-body p { font-size: 0.88rem; color: var(--neutral); line-height: 1.65; margin-bottom: 1.2rem; }
+  .event-btns { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+  /* ────────────────────────────────────────────
+     VENDOR
+  ──────────────────────────────────────────── */
+  #vendor {
+    padding: 7rem 6vw;
+    background: var(--ivory);
+  }
+  .vendor-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .vendor-left h2 { font-size: clamp(1.9rem, 3vw, 2.8rem); color: var(--plum); margin-bottom: 1rem; }
+  .vendor-left p { font-size: 0.97rem; color: var(--neutral); line-height: 1.8; margin-bottom: 1.2rem; }
+  .vendor-cats {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.8rem;
+  }
+  .vendor-cat {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.4rem 0.9rem;
+    background: var(--ivory-warm); border: 1px solid var(--gold-pale);
+    border-radius: 3px; font-size: 0.78rem; font-weight: 500; color: var(--plum-mid);
+  }
+  .vendor-perks { list-style: none; }
+  .vendor-perks li {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    padding: 0.7rem 0; border-bottom: 1px solid rgba(58,16,66,0.06);
+    font-size: 0.9rem; color: var(--neutral);
+  }
+  .vendor-perks li::before { content: '✦'; color: var(--gold); font-size: 0.65rem; margin-top: 3px; flex-shrink: 0; }
+
+  /* FORM */
+  .vendor-form {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 2.4rem 2.2rem;
+    box-shadow: 0 4px 32px rgba(58,16,66,0.1);
+    border: 1px solid rgba(58,16,66,0.07);
+  }
+  .vendor-form h3 { font-size: 1.4rem; color: var(--plum); margin-bottom: 0.3rem; }
+  .vendor-form .form-sub { font-size: 0.85rem; color: var(--neutral); margin-bottom: 1.8rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--plum); margin-bottom: 0.4rem; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 0.7rem 0.95rem;
+    background: var(--ivory); border: 1.5px solid rgba(58,16,66,0.12);
+    border-radius: 4px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+    color: var(--text-dark); transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+  }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  /* ────────────────────────────────────────────
+     SPONSOR
+  ──────────────────────────────────────────── */
+  #sponsor {
+    padding: 7rem 6vw;
+    background: linear-gradient(150deg, #1E0829 0%, var(--plum) 50%, #2C0A3E 100%);
+    text-align: center; position: relative; overflow: hidden;
+  }
+  #sponsor::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 10 L45 35 L70 40 L45 45 L40 70 L35 45 L10 40 L35 35 Z' fill='none' stroke='rgba(201,168,76,0.05)' stroke-width='1'/%3E%3C/svg%3E");
+    background-size: 80px 80px;
+  }
+  #sponsor .section-header { position: relative; z-index: 1; }
+  .sponsor-inner { max-width: 760px; margin: 0 auto; position: relative; z-index: 1; }
+  .sponsor-inner p { font-size: 1.05rem; color: rgba(255,255,255,0.7); line-height: 1.8; margin-bottom: 2.5rem; }
+  .sponsor-tiers {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.5rem;
+  }
+  .sponsor-tier {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 6px; padding: 1rem 1.6rem; text-align: center; min-width: 140px;
+  }
+  .sponsor-tier-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold-light); margin-bottom: 0.3rem; }
+  .sponsor-tier-desc { font-size: 0.78rem; color: rgba(255,255,255,0.5); }
+
+  /* ────────────────────────────────────────────
+     GALLERY
+  ──────────────────────────────────────────── */
+  #gallery {
+    padding: 7rem 6vw;
+    background: var(--ivory-warm);
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto;
+    gap: 0.75rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .gallery-item {
+    border-radius: 5px; overflow: hidden; position: relative;
+    cursor: pointer;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-inner {
+    width: 100%; aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; position: relative;
+  }
+  /* varied heights */
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .gallery-item:nth-child(1) .gallery-inner { aspect-ratio: 1; }
+  .gallery-item:nth-child(6) { grid-column: span 2; }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: rgba(58,16,66,0.55);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.25s;
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 0.95rem; color: var(--gold-light); letter-spacing: 0.05em;
+  }
+  .g1 { background: linear-gradient(135deg, #3A1042, #7B3A9A); }
+  .g2 { background: linear-gradient(135deg, #9B3FCF, #C96FA0); }
+  .g3 { background: linear-gradient(135deg, #C9A84C, #E8C96A, #C9A84C); }
+  .g4 { background: linear-gradient(135deg, #D4788A, #F0B8C8); }
+  .g5 { background: linear-gradient(135deg, #2C0A3E, #5C2070); }
+  .g6 { background: linear-gradient(135deg, #5C2070, #9B3FCF, #C9A84C); }
+  .g7 { background: linear-gradient(135deg, #F0B8C8, #D4788A); }
+  .g8 { background: linear-gradient(135deg, #3A1042, #C9A84C); }
+  .gallery-placeholder-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+    text-align: center; padding: 1rem; line-height: 1.5;
+    position: relative; z-index: 1;
+  }
+
+  /* ────────────────────────────────────────────
+     FAQ
+  ──────────────────────────────────────────── */
+  #faq {
+    padding: 7rem 6vw;
+    background: var(--ivory);
+  }
+  .faq-inner { max-width: 800px; margin: 0 auto; }
+  .faq-item {
+    border-bottom: 1px solid rgba(58,16,66,0.1);
+    padding: 1.5rem 0;
+  }
+  .faq-q {
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; user-select: none;
+  }
+  .faq-q h4 { font-size: 1.05rem; color: var(--plum); font-family: 'Playfair Display', serif; font-weight: 600; }
+  .faq-icon {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--ivory-warm); border: 1px solid var(--gold-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; color: var(--gold); flex-shrink: 0; margin-left: 1rem;
+    transition: transform 0.25s, background 0.25s;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--plum); color: var(--gold-light); }
+  .faq-a {
+    overflow: hidden; max-height: 0; transition: max-height 0.35s ease, padding 0.25s;
+  }
+  .faq-item.open .faq-a { max-height: 300px; padding-top: 0.9rem; }
+  .faq-a p { font-size: 0.93rem; color: var(--neutral); line-height: 1.75; }
+
+  /* ────────────────────────────────────────────
+     CONTACT
+  ──────────────────────────────────────────── */
+  #contact {
+    padding: 7rem 6vw;
+    background: var(--ivory-warm);
+  }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    max-width: 1200px; margin: 0 auto; align-items: start;
+  }
+  .contact-info h2 { font-size: clamp(1.9rem, 3vw, 2.8rem); color: var(--plum); margin-bottom: 1rem; }
+  .contact-info p { font-size: 0.97rem; color: var(--neutral); line-height: 1.8; margin-bottom: 2rem; }
+  .contact-details { list-style: none; margin-bottom: 2rem; }
+  .contact-details li { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.7rem 0; border-bottom: 1px solid rgba(58,16,66,0.07); font-size: 0.9rem; color: var(--neutral); }
+  .contact-detail-icon { width: 32px; height: 32px; border-radius: 50%; background: var(--ivory); border: 1px solid var(--gold-pale); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; }
+  .social-row { display: flex; gap: 0.75rem; }
+  .social-btn {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--plum); color: var(--gold-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; text-decoration: none; font-weight: 700;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .social-btn:hover { background: var(--gold); color: var(--plum); transform: translateY(-2px); }
+  .service-area {
+    margin-top: 1.5rem; background: var(--white);
+    border: 1px solid var(--gold-pale); border-radius: 6px; padding: 1.2rem;
+  }
+  .service-area-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+  .service-states { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .state-badge { padding: 0.25rem 0.6rem; background: var(--ivory-warm); border: 1px solid var(--gold-pale); border-radius: 3px; font-size: 0.75rem; font-weight: 600; color: var(--plum-mid); }
+  .contact-form-wrap {
+    background: var(--white); border-radius: 8px;
+    padding: 2.4rem 2.2rem;
+    box-shadow: 0 4px 32px rgba(58,16,66,0.08);
+    border: 1px solid rgba(58,16,66,0.07);
+  }
+  .contact-form-wrap h3 { font-size: 1.4rem; color: var(--plum); margin-bottom: 0.3rem; }
+  .contact-form-wrap .form-sub { font-size: 0.85rem; color: var(--neutral); margin-bottom: 1.8rem; }
+
+  /* ────────────────────────────────────────────
+     FOOTER
+  ──────────────────────────────────────────── */
+  footer {
+    background: #100318;
+    padding: 4rem 6vw 1.5rem;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand .footer-logo {
+    font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700;
+    color: var(--gold-light); margin-bottom: 0.8rem; display: block;
+  }
+  .footer-brand .footer-logo span { color: var(--blush); }
+  .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.7; max-width: 280px; }
+  .footer-brand .social-row { margin-top: 1.2rem; }
+  .footer-col h4 { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--gold-light); margin-bottom: 1rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.55rem; }
+  .footer-col ul li a { font-size: 0.84rem; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    font-size: 0.78rem; color: rgba(255,255,255,0.3);
+  }
+  .footer-bottom span { color: var(--gold); }
+
+  /* ────────────────────────────────────────────
+     RESPONSIVE
+  ──────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .about-grid, .vendor-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-visual { order: -1; }
+    .about-float-card { right: 0; bottom: -1rem; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item:nth-child(1) { grid-column: span 2; }
+    .gallery-item:nth-child(6) { grid-column: span 2; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    .sponsor-tiers { flex-direction: column; align-items: center; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:nth-child(1) { grid-column: span 2; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════ NAV ════ -->
+<nav>
+  <a href="#" class="nav-logo">A2 <span>Glitz & Glam</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#vendor">Vendors</a></li>
+    <li><a href="#sponsor">Sponsor</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="#events" class="btn btn-outline" style="padding:0.55rem 1.3rem; font-size:0.75rem;">View Events</a>
+    <a href="#vendor" class="btn btn-gold" style="padding:0.55rem 1.3rem; font-size:0.75rem;">Become a Vendor</a>
+  </div>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#events">Events</a>
+  <a href="#vendor">Vendors</a>
+  <a href="#sponsor">Sponsor</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- ════ HERO ════ -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">NJ · NY · PA · VA · DC</div>
+    <h1 class="hero-title">One-Stop <em>Glamorous</em><br>Shopping Shows</h1>
+    <p class="hero-sub">Fashion, Jewelry, Beauty, Food, Décor &amp; Lifestyle Events Featuring 45+ Curated Vendors</p>
+    <p class="hero-desc">A2 Glitz and Glam brings together festive shopping experiences, South Asian culture, local businesses, and family-friendly events across NJ, NY, PA, VA, and DC.</p>
+    <div class="hero-btns">
+      <a href="#events" class="btn btn-gold">View Upcoming Events</a>
+      <a href="#vendor" class="btn btn-outline">Become a Vendor</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">45+</div><div class="hero-stat-label">Vendors Per Event</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">5</div><div class="hero-stat-label">States Served</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">100%</div><div class="hero-stat-label">Community-Curated</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ BAND ════ -->
+<div class="band">
+  <div class="band-scroll">
+    <span>✦ Fashion &amp; Jewelry</span>
+    <span>✦ Beauty &amp; Lifestyle</span>
+    <span>✦ South Asian Cultural Shopping</span>
+    <span>✦ Food &amp; Family Fun</span>
+    <span>✦ Home Décor</span>
+    <span>✦ Handmade Crafts</span>
+    <span>✦ Kids' Products</span>
+    <span>✦ Small Business Marketplace</span>
+    <span>✦ Franklin Park, NJ</span>
+    <span>✦ Fashion &amp; Jewelry</span>
+    <span>✦ Beauty &amp; Lifestyle</span>
+    <span>✦ South Asian Cultural Shopping</span>
+    <span>✦ Food &amp; Family Fun</span>
+    <span>✦ Home Décor</span>
+    <span>✦ Handmade Crafts</span>
+    <span>✦ Kids' Products</span>
+    <span>✦ Small Business Marketplace</span>
+    <span>✦ Franklin Park, NJ</span>
+  </div>
+</div>
+
+<!-- ════ ABOUT ════ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-frame">
+        <div class="about-frame-inner">
+          <div style="font-size:3rem; margin-bottom:0.5rem;">✦</div>
+          <p>Event photography<br>coming soon</p>
+        </div>
+      </div>
+      <div class="about-float-card">
+        <div class="about-float-num">45+</div>
+        <div class="about-float-label">Curated vendors at every event</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-label">Our Story</div>
+      <div class="gold-rule left"></div>
+      <h2>Where Glamour<br><em>Meets Community</em></h2>
+      <p>A2 Glitz and Glam organizes curated one-stop shopping shows where visitors discover the best of fashion, jewelry, beauty, food, handmade products, home décor, kids' items, and lifestyle brands — all beautifully brought together under one roof.</p>
+      <p>Rooted in South Asian culture and community spirit, our events celebrate local talent, empower small businesses, and create unforgettable shopping experiences for families, brides, and boutique lovers across the Tri-State area and beyond.</p>
+      <p>Whether you're a shopper seeking the extraordinary, a brand ready to grow, or a family looking for a festive outing — A2 Glitz and Glam is your destination.</p>
+      <div class="about-tags">
+        <span class="about-tag">Franklin Park, NJ</span>
+        <span class="about-tag">South Asian Culture</span>
+        <span class="about-tag">Family-Friendly</span>
+        <span class="about-tag">Tri-State + VA + DC</span>
+        <span class="about-tag">Small Business Focused</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ HIGHLIGHTS ════ -->
+<section id="highlights">
+  <div class="section-header light">
+    <div class="section-label">What We Offer</div>
+    <div class="gold-rule"></div>
+    <h2 style="color:#fff;">Every Event Is a Celebration</h2>
+    <p style="font-size:1rem; margin-top:0.8rem;">Handpicked categories that make each show a complete glamorous experience</p>
+  </div>
+  <div class="highlights-grid">
+    <div class="highlight-card">
+      <div class="highlight-icon">👑</div>
+      <h3>45+ Vendors Per Event</h3>
+      <p>Every show features over 45 carefully curated vendors across fashion, beauty, food, and lifestyle — all in one stunning marketplace.</p>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-icon">💎</div>
+      <h3>Fashion &amp; Jewelry</h3>
+      <p>Discover independent designers, statement jewelry, ethnic wear, handcrafted accessories, and contemporary boutique fashion.</p>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-icon">✨</div>
+      <h3>Beauty &amp; Lifestyle</h3>
+      <p>Explore skincare, makeup, wellness, and lifestyle brands you won't find anywhere else — many women-owned and South Asian-founded.</p>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-icon">🍽️</div>
+      <h3>Food &amp; Family Fun</h3>
+      <p>From artisan eats to sweet treats, our food vendors and family-friendly environment make every event a day to remember.</p>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-icon">🪔</div>
+      <h3>South Asian Cultural Shopping</h3>
+      <p>Celebrating heritage through fashion, décor, and cuisine — our events honor South Asian craftsmanship and community.</p>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-icon">🛍️</div>
+      <h3>Local Small Businesses</h3>
+      <p>We champion small and local brands, giving them a premium platform to connect directly with engaged, ready-to-shop customers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════ UPCOMING EVENTS ════ -->
+<section id="events">
+  <div class="section-header">
+    <div class="section-label">Mark Your Calendar</div>
+    <div class="gold-rule"></div>
+    <h2 style="color: var(--plum);">Upcoming Events</h2>
+    <p style="font-size:0.95rem; color: var(--neutral); margin-top:0.8rem;">Shop, discover, and celebrate with us — all events are family-friendly and free to attend</p>
+  </div>
+  <div class="events-grid">
+
+    <div class="event-card">
+      <div class="event-card-banner">
+        <div class="event-card-date-badge"><span class="day">12</span><span class="mon">Jul</span></div>
+        <div class="event-card-icon">🌟</div>
+      </div>
+      <div class="event-card-body">
+        <h3>Summer Glam Bazaar 2025</h3>
+        <div class="event-meta">
+          <span data-icon="📅 ">Saturday, July 12, 2025</span>
+          <span data-icon="📍 ">Franklin Park, NJ</span>
+          <span data-icon="🛍️ ">45+ Vendors</span>
+        </div>
+        <p>Our flagship summer shopping show featuring fashion designers, jewelry, beauty brands, food, and lifestyle vendors. A festive, South Asian-inspired marketplace experience.</p>
+        <div class="event-btns">
+          <a href="#contact" class="btn btn-plum" style="padding:0.6rem 1.3rem; font-size:0.78rem;">Event Details</a>
+          <a href="#vendor" class="btn btn-ghost" style="padding:0.6rem 1.3rem;">Vendor Inquiry</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-card-banner">
+        <div class="event-card-date-badge"><span class="day">20</span><span class="mon">Sep</span></div>
+        <div class="event-card-icon">🍂</div>
+      </div>
+      <div class="event-card-body">
+        <h3>Fall Festive Shopping Show</h3>
+        <div class="event-meta">
+          <span data-icon="📅 ">Saturday, September 20, 2025</span>
+          <span data-icon="📍 ">Central NJ — Venue TBA</span>
+          <span data-icon="🛍️ ">50+ Vendors</span>
+        </div>
+        <p>Kick off the festive season early with our fall shopping extravaganza. Perfect for gifting, holiday fashion, Diwali prep, and discovering artisan brands.</p>
+        <div class="event-btns">
+          <a href="#contact" class="btn btn-plum" style="padding:0.6rem 1.3rem; font-size:0.78rem;">Event Details</a>
+          <a href="#vendor" class="btn btn-ghost" style="padding:0.6rem 1.3rem;">Vendor Inquiry</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-card-banner">
+        <div class="event-card-date-badge"><span class="day">08</span><span class="mon">Nov</span></div>
+        <div class="event-card-icon">🪔</div>
+      </div>
+      <div class="event-card-body">
+        <h3>Diwali Glam &amp; Glow Market</h3>
+        <div class="event-meta">
+          <span data-icon="📅 ">Saturday, November 8, 2025</span>
+          <span data-icon="📍 ">VA / DC Metro Area</span>
+          <span data-icon="🛍️ ">45+ Vendors</span>
+        </div>
+        <p>Celebrate the festival of lights with our most glamorous event of the year. Ethnic wear, festive jewelry, Diwali décor, sweets, and cultural artisans — all in one dazzling show.</p>
+        <div class="event-btns">
+          <a href="#contact" class="btn btn-plum" style="padding:0.6rem 1.3rem; font-size:0.78rem;">Event Details</a>
+          <a href="#vendor" class="btn btn-ghost" style="padding:0.6rem 1.3rem;">Vendor Inquiry</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════ VENDOR ════ -->
+<section id="vendor">
+  <div class="vendor-grid">
+    <div class="vendor-left">
+      <div class="section-label">Grow Your Brand</div>
+      <div class="gold-rule left"></div>
+      <h2>Become a<br><em style="color: var(--plum-mid);">Vendor</em></h2>
+      <p>Join our curated marketplace and put your brand in front of hundreds of eager shoppers at every event. We welcome fashion designers, jewelry sellers, beauty brands, handmade craft sellers, home décor vendors, food vendors, kids' product brands, and lifestyle businesses.</p>
+      <div class="vendor-cats">
+        <span class="vendor-cat">👗 Fashion</span>
+        <span class="vendor-cat">💍 Jewelry</span>
+        <span class="vendor-cat">💄 Beauty</span>
+        <span class="vendor-cat">🖐 Handmade</span>
+        <span class="vendor-cat">🏠 Home Décor</span>
+        <span class="vendor-cat">🍱 Food</span>
+        <span class="vendor-cat">🧸 Kids'</span>
+        <span class="vendor-cat">🌿 Lifestyle</span>
+      </div>
+      <ul class="vendor-perks">
+        <li>Premium table and booth options available</li>
+        <li>Highly engaged South Asian and multicultural shopper base</li>
+        <li>Social media promotion before and during the event</li>
+        <li>Network with 45+ fellow vendors and community brands</li>
+        <li>Family-friendly, well-organized event environment</li>
+        <li>Multiple events per year across NJ, NY, PA, VA, and DC</li>
+      </ul>
+    </div>
+    <div class="vendor-form">
+      <h3>Vendor Inquiry</h3>
+      <p class="form-sub">Fill out the form below and our team will be in touch within 2 business days.</p>
+      <div class="form-row">
+        <div class="form-group"><label>Business Name</label><input type="text" placeholder="Your Business Name"></div>
+        <div class="form-group"><label>Contact Name</label><input type="text" placeholder="Your Full Name"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Email</label><input type="email" placeholder="hello@yourbusiness.com"></div>
+        <div class="form-group"><label>Phone</label><input type="tel" placeholder="(555) 000-0000"></div>
+      </div>
+      <div class="form-group">
+        <label>Product Category</label>
+        <select>
+          <option value="">Select a category…</option>
+          <option>Fashion / Clothing</option>
+          <option>Jewelry / Accessories</option>
+          <option>Beauty / Skincare</option>
+          <option>Handmade / Crafts</option>
+          <option>Home Décor</option>
+          <option>Food / Beverage</option>
+          <option>Kids' Products</option>
+          <option>Lifestyle / Wellness</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Instagram</label><input type="text" placeholder="@yourbrand"></div>
+        <div class="form-group"><label>Website</label><input type="text" placeholder="www.yourbusiness.com"></div>
+      </div>
+      <div class="form-group">
+        <label>Which Event Are You Interested In?</label>
+        <select>
+          <option value="">Select an event…</option>
+          <option>Summer Glam Bazaar – July 12, 2025</option>
+          <option>Fall Festive Shopping Show – Sept 20, 2025</option>
+          <option>Diwali Glam &amp; Glow Market – Nov 8, 2025</option>
+          <option>Open to All Events</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Setup Needs</label>
+        <select>
+          <option value="">Table, booth, or setup details?</option>
+          <option>I need a table (6ft)</option>
+          <option>I need a booth / larger setup</option>
+          <option>I have my own setup</option>
+          <option>I need more details first</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us about your brand and what you'd love to bring to the event…"></textarea>
+      </div>
+      <button class="btn btn-gold" style="width:100%; padding:1rem; font-size:0.85rem;">Submit Vendor Inquiry ✦</button>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SPONSOR ════ -->
+<section id="sponsor">
+  <div class="sponsor-inner">
+    <div class="section-header light">
+      <div class="section-label">Partnership Opportunities</div>
+      <div class="gold-rule"></div>
+      <h2 style="color:#fff;">Partner With A2 Glitz and Glam</h2>
+    </div>
+    <p>Connect your brand with a highly engaged, style-forward community of shoppers, families, and South Asian culture enthusiasts. Our events draw hundreds of attendees per show — passionate about fashion, beauty, food, and local brands. Sponsoring an A2 Glitz and Glam event means premium visibility and meaningful community connection.</p>
+    <div class="sponsor-tiers">
+      <div class="sponsor-tier">
+        <div class="sponsor-tier-name">Gold Sponsor</div>
+        <div class="sponsor-tier-desc">Premier branding + stage presence</div>
+      </div>
+      <div class="sponsor-tier">
+        <div class="sponsor-tier-name">Silver Sponsor</div>
+        <div class="sponsor-tier-desc">Prominent signage + social shoutout</div>
+      </div>
+      <div class="sponsor-tier">
+        <div class="sponsor-tier-name">Community Sponsor</div>
+        <div class="sponsor-tier-desc">Logo placement + vendor support</div>
+      </div>
+    </div>
+    <a href="#contact" class="btn btn-gold" style="font-size:0.88rem;">Sponsor an Event ✦</a>
+  </div>
+</section>
+
+<!-- ════ GALLERY ════ -->
+<section id="gallery">
+  <div class="section-header">
+    <div class="section-label">Past Events</div>
+    <div class="gold-rule"></div>
+    <h2 style="color: var(--plum);">A Glimpse of the Glamour</h2>
+    <p style="font-size:0.95rem; color: var(--neutral); margin-top:0.8rem;">Moments from our curated shopping shows — vendor booths, fashion, food, and community joy</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item"><div class="gallery-inner g1"><div class="gallery-placeholder-text">Event Venue &amp; Décor</div></div><div class="gallery-overlay">Event Décor</div></div>
+    <div class="gallery-item"><div class="gallery-inner g2"><div class="gallery-placeholder-text">Jewelry &amp; Accessories</div></div><div class="gallery-overlay">Jewelry Vendors</div></div>
+    <div class="gallery-item"><div class="gallery-inner g3"><div class="gallery-placeholder-text">Fashion &amp; Style</div></div><div class="gallery-overlay">Fashion Show</div></div>
+    <div class="gallery-item"><div class="gallery-inner g4"><div class="gallery-placeholder-text">Beauty &amp; Skincare</div></div><div class="gallery-overlay">Beauty Brands</div></div>
+    <div class="gallery-item"><div class="gallery-inner g5"><div class="gallery-placeholder-text">Crowd &amp; Community</div></div><div class="gallery-overlay">Crowd Moments</div></div>
+    <div class="gallery-item"><div class="gallery-inner g6" style="aspect-ratio:2/1;"><div class="gallery-placeholder-text">South Asian Cultural Showcase</div></div><div class="gallery-overlay">Cultural Showcase</div></div>
+    <div class="gallery-item"><div class="gallery-inner g7"><div class="gallery-placeholder-text">Food Vendors</div></div><div class="gallery-overlay">Food &amp; Sweets</div></div>
+    <div class="gallery-item"><div class="gallery-inner g8"><div class="gallery-placeholder-text">Kids &amp; Family</div></div><div class="gallery-overlay">Family Fun</div></div>
+  </div>
+</section>
+
+<!-- ════ FAQ ════ -->
+<section id="faq">
+  <div class="section-header">
+    <div class="section-label">Questions Answered</div>
+    <div class="gold-rule"></div>
+    <h2 style="color: var(--plum);">Frequently Asked Questions</h2>
+  </div>
+  <div class="faq-inner">
+    <div class="faq-item open">
+      <div class="faq-q"><h4>How can I become a vendor?</h4><div class="faq-icon">+</div></div>
+      <div class="faq-a"><p>Fill out the Vendor Inquiry form above or reach out to us via our Contact section. Our team reviews all applications and follows up within 2 business days with availability, setup details, and pricing.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><h4>What types of vendors do you accept?</h4><div class="faq-icon">+</div></div>
+      <div class="faq-a"><p>We welcome fashion designers, jewelry sellers, beauty and skincare brands, handmade and craft sellers, home décor vendors, food vendors (with proper permits), kids' product brands, and lifestyle businesses. All vendors are curated to ensure a high-quality, cohesive event experience.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><h4>Where are your events hosted?</h4><div class="faq-icon">+</div></div>
+      <div class="faq-a"><p>Our flagship events are based in Franklin Park and Central New Jersey, but we also organize events across the Tri-State area (NJ, NY, PA) as well as Virginia and Washington DC. Event venues are announced on our social media and via our email list.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><h4>How many vendors are usually at each event?</h4><div class="faq-icon">+</div></div>
+      <div class="faq-a"><p>Each A2 Glitz and Glam event features 45 or more carefully curated vendors. We prioritize quality over quantity to ensure every booth offers something unique and worth visiting.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><h4>Can businesses sponsor an event?</h4><div class="faq-icon">+</div></div>
+      <div class="faq-a"><p>Absolutely! We offer Gold, Silver, and Community sponsorship tiers with varying levels of brand visibility, stage presence, social media features, and on-site recognition. Contact us through the Sponsor section to learn about current packages.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><h4>How can shoppers stay updated on new events?</h4><div class="faq-icon">+</div></div>
+      <div class="faq-a"><p>Follow us on Instagram and Facebook for the latest event announcements, vendor spotlights, and behind-the-scenes content. You can also reach out via our Contact form to be added to our mailing list.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CONTACT ════ -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="section-label">Get in Touch</div>
+      <div class="gold-rule left"></div>
+      <h2>Let's Connect</h2>
+      <p>Whether you're a vendor, sponsor, shopper, or simply curious — we'd love to hear from you. Reach out and our team will be in touch soon.</p>
+      <ul class="contact-details">
+        <li><div class="contact-detail-icon">✉</div><div><strong style="display:block; font-size:0.78rem; color:var(--plum); margin-bottom:2px;">Email</strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ee868b828281ae8fdc8982879a948f808a89828f83c08d8183">[email&#160;protected]</a></div></li>
+        <li><div class="contact-detail-icon">☎</div><div><strong style="display:block; font-size:0.78rem; color:var(--plum); margin-bottom:2px;">Phone</strong>(000) 000-0000</div></li>
+        <li><div class="contact-detail-icon">📍</div><div><strong style="display:block; font-size:0.78rem; color:var(--plum); margin-bottom:2px;">Base Location</strong>Franklin Park / Central NJ</div></li>
+      </ul>
+      <div class="social-row">
+        <a href="#" class="social-btn" title="Instagram">IG</a>
+        <a href="#" class="social-btn" title="Facebook">FB</a>
+        <a href="#" class="social-btn" title="TikTok">TK</a>
+        <a href="#" class="social-btn" title="YouTube">YT</a>
+      </div>
+      <div class="service-area">
+        <div class="service-area-label">Service Area</div>
+        <div class="service-states">
+          <span class="state-badge">NJ</span>
+          <span class="state-badge">NY</span>
+          <span class="state-badge">PA</span>
+          <span class="state-badge">VA</span>
+          <span class="state-badge">DC</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-wrap">
+      <h3>Send a Message</h3>
+      <p class="form-sub">Have a question, inquiry, or collaboration idea? We'll get back to you within 1–2 business days.</p>
+      <div class="form-row">
+        <div class="form-group"><label>Name</label><input type="text" placeholder="Your Full Name"></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <select>
+          <option>General Inquiry</option>
+          <option>Vendor Application</option>
+          <option>Sponsorship</option>
+          <option>Event Information</option>
+          <option>Media / Press</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us what's on your mind…" style="min-height:130px;"></textarea>
+      </div>
+      <button class="btn btn-gold" style="width:100%; padding:1rem; font-size:0.85rem;">Send Message ✦</button>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">A2 <span>Glitz & Glam</span></span>
+      <p>One-stop glamorous shopping shows celebrating fashion, beauty, culture, and community across NJ, NY, PA, VA, and DC. 45+ curated vendors at every event.</p>
+      <div class="social-row">
+        <a href="#" class="social-btn" title="Instagram" style="background:#3a1042;">IG</a>
+        <a href="#" class="social-btn" title="Facebook" style="background:#3a1042;">FB</a>
+        <a href="#" class="social-btn" title="TikTok" style="background:#3a1042;">TK</a>
+        <a href="#" class="social-btn" title="YouTube" style="background:#3a1042;">YT</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#events">Upcoming Events</a></li>
+        <li><a href="#highlights">Event Highlights</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Participate</h4>
+      <ul>
+        <li><a href="#vendor">Become a Vendor</a></li>
+        <li><a href="#sponsor">Sponsor an Event</a></li>
+        <li><a href="#faq">Vendor FAQ</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Service Area</h4>
+      <ul>
+        <li><a href="#">New Jersey (Base)</a></li>
+        <li><a href="#">New York</a></li>
+        <li><a href="#">Pennsylvania</a></li>
+        <li><a href="#">Virginia</a></li>
+        <li><a href="#">Washington DC</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 A2 Glitz and Glam. All rights reserved.</span>
+    <span>Crafted with <span>✦</span> for the community</span>
+  </div>
+</footer>
+
+<!-- TWEAKS PANEL -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "accentColor": "#C9A84C",
+  "heroHeadline": "One-Stop Glamorous Shopping Shows",
+  "showBand": true,
+  "darkNav": true
+}/*EDITMODE-END*/;
+
+function App() {
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+  React.useEffect(() => {
+    document.documentElement.style.setProperty('--gold', t.accentColor);
+    document.documentElement.style.setProperty('--gold-light', t.accentColor);
+    const band = document.querySelector('.band');
+    if (band) band.style.display = t.showBand ? '' : 'none';
+    const heroTitle = document.querySelector('h1.hero-title');
+    if (heroTitle) {
+      heroTitle.innerHTML = t.heroHeadline.replace('Glamorous', '<em>Glamorous</em>');
+    }
+    const nav = document.querySelector('nav');
+    if (nav) nav.style.background = t.darkNav
+      ? 'rgba(58,16,66,0.92)'
+      : 'rgba(255,255,255,0.95)';
+  }, [t]);
+
+  return (
+    <TweaksPanel>
+      <TweakSection label="Brand" />
+      <TweakColor label="Gold Accent" value={t.accentColor} onChange={(v) => setTweak('accentColor', v)} />
+      <TweakSection label="Hero" />
+      <TweakText label="Headline" value={t.heroHeadline} onChange={(v) => setTweak('heroHeadline', v)} />
+      <TweakToggle label="Show Marquee Band" value={t.showBand} onChange={(v) => setTweak('showBand', v)} />
+      <TweakSection label="Navigation" />
+      <TweakToggle label="Dark Nav Background" value={t.darkNav} onChange={(v) => setTweak('darkNav', v)} />
+    </TweaksPanel>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('tweaks-root')).render(<App />);
+</script>
+<div id="tweaks-root"></div>
+
+<script>
+  // Hamburger
+  const ham = document.getElementById('hamburger');
+  const mob = document.getElementById('mobileMenu');
+  ham.addEventListener('click', () => {
+    mob.classList.toggle('open');
+  });
+  // Close mobile menu on link click
+  mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mob.classList.remove('open')));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.closest('.faq-item');
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // Smooth scroll nav active state
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold-light)' : '';
+    });
+  });
+</script>
+</body>
+</html>
